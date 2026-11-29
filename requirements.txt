@@ -2,4 +2,3 @@ django
 djangorestframework
 openai
 gunicorn
-whitenoise
