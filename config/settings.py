@@ -11,9 +11,17 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 from pathlib import Path
-from dotenv import load_dotenv
+import os
+from pathlib import Path
 
-load_dotenv()
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
+DEBUG = False
+
+RENDER_HOST = os.environ["RENDER_EXTERNAL_HOSTNAME"]
+ALLOWED_HOSTS = [RENDER_HOST]
+CSRF_TRUSTED_ORIGINS = [f"https://{RENDER_HOST}"]
 
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -41,6 +49,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    "rest_framework",
     'recomendador',
 ]
 
