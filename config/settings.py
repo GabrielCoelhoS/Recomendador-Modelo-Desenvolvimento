@@ -15,8 +15,6 @@ import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-
-SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 DEBUG = False
 
 RENDER_HOST = os.environ["RENDER_EXTERNAL_HOSTNAME"]
